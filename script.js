@@ -27,6 +27,12 @@ let currentBooks = [...books];
 const states = document.querySelectorAll("[data-state]");
 const bookList = document.getElementById("bookList");
 const searchInput = document.getElementById("search");
+function validateInput(value) {
+    return typeof value === "string" && value.trim().length > 0;
+}
+function validateInput(value) {
+    return typeof value === "string" && value.trim().length > 0;
+}
 
 function renderState(stateName) {
     states.forEach(state => {
@@ -38,7 +44,7 @@ function renderState(stateName) {
 }
 
 function renderBooks(list) {
-    bookList.innerHTML = "";
+    bookList.replaceChildren();
 
     list.forEach(book => {
         const card = document.createElement("article");
@@ -79,7 +85,9 @@ document.querySelectorAll("[data-show]").forEach(button => {
 
 // Пошук книг
 searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase().trim();
+    const query = validateInput(searchInput.value)
+    ? searchInput.value.trim().toLowerCase()
+    : "";
 
     const filteredBooks = currentBooks.filter(book =>
         book.title.toLowerCase().includes(query) ||
