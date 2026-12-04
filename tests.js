@@ -1,33 +1,33 @@
-function validateInput(value) {
-    return typeof value === "string" && value.trim().length > 0;
-}
-
 function runUnitTests() {
     console.assert(
         validateInput("Hello world") === true,
-        "Помилка: коректний текст повинен прийматися"
+        "Valid text test failed"
     );
 
     console.assert(
         validateInput("") === false,
-        "Помилка: порожній рядок повинен відхилятися"
+        "Empty string test failed"
     );
 
     console.assert(
         validateInput("   ") === false,
-        "Помилка: рядок із пробілів повинен відхилятися"
+        "Whitespace test failed"
     );
 
     console.assert(
         validateInput(123) === false,
-        "Помилка: число не повинно прийматися"
+        "Invalid type test failed"
     );
 
     console.assert(
         validateInput("A".repeat(300)) === true,
-        "Помилка: довгий непорожній рядок повинен прийматися"
+        "Long text test failed"
     );
 
+    console.log("Unit tests completed!");
+}
+
+runUnitTests();
     console.log("Unit tests completed!");
 }
 
