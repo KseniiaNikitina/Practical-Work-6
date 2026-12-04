@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя бібліотека</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>📚 Моя бібліотека</h1>
+        <p>Особиста колекція улюблених книг</p>
+    </header>
+
+    <main class="container">
+
+        <section class="controls">
+            <h2>Керування станами екрана</h2>
+
+            <div class="state-buttons">
+                <button data-show="content">Дані</button>
+                <button data-show="loading">Завантаження</button>
+                <button data-show="empty">Порожній стан</button>
+                <button data-show="error">Помилка</button>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <label for="search">Пошук книги:</label>
+            <input type="text" id="search" placeholder="Введіть назву книги...">
+            <button id="refreshBtn">Оновити</button>
+        </section>
+
+        <section class="screen">
+
+            <div data-state="loading" class="state is-hidden">
+                <div class="spinner"></div>
+                <h2>Завантаження...</h2>
+                <p>Будь ласка, зачекайте.</p>
+            </div>
+
+            <div data-state="content" class="state">
+                <h2>Моя колекція книг</h2>
+                <div id="bookList" class="book-list"></div>
+            </div>
+
+            <div data-state="empty" class="state is-hidden">
+                <svg width="80" height="80" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="m15 15 6 6"/>
+                    <path d="M7 10h6"/>
+                </svg>
+                <h2>Книг не знайдено</h2>
+                <p>Спробуйте змінити пошуковий запит.</p>
+                <button id="resetBtn">Показати всі книги</button>
+            </div>
+
+            <div data-state="error" class="state is-hidden">
+                <h2>⚠️ Сталася помилка</h2>
+                <p>Код помилки: 500</p>
+                <p>Не вдалося завантажити дані.</p>
+                <button id="retryBtn">Повторити спробу</button>
+            </div>
+
+        </section>
+
+        <section class="actions">
+            <button id="deleteBtn" class="danger">
+                Видалити всі книги
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Практична робота №6 | Screen States</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
